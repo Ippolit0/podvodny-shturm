@@ -76,13 +76,14 @@
   #boss-lab{font-weight:900;font-size:var(--fs-s);text-shadow:0 2px 4px #000;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #boss-bar{height:15px;margin-top:4px;background:rgba(10,20,35,.85);border:2px solid #ff8a7a;border-radius:9px;overflow:hidden}
   #boss-bar>i{display:block;height:100%;width:100%;background:linear-gradient(#ff9a6a,#e81f2a);transition:width .2s}
-  #hud-row{display:flex;gap:6px;align-items:stretch;width:100%}
+  #hud-row{display:flex;gap:5px;align-items:stretch;width:100%}
   #hull-wrap{background:rgba(3,40,68,.88);border:2px solid #57d93d;border-radius:11px;padding:5px 9px;flex:1 1 auto;min-width:0}
   #hull-lab{font-size:var(--fs-s);font-weight:900;white-space:nowrap;overflow:hidden}
   #hull-bar{height:10px;background:#0b2f4a;border-radius:6px;overflow:hidden;margin-top:4px;border:1px solid rgba(255,255,255,.4)}
   #hull-bar>i{display:block;height:100%;width:100%;background:linear-gradient(#a6f35a,#3da50f);transition:width .2s}
-  .hud-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:rgba(3,40,68,.88);border:2px solid #2fb9e8;border-radius:11px;padding:5px 8px;font-weight:900;font-size:var(--fs-s);white-space:nowrap}
-  #pause-btn{pointer-events:auto;flex:0 0 40px;width:40px;min-height:40px;border-radius:11px;font-size:var(--fs-m);background:rgba(3,40,68,.92);border:2px solid #8fd8ff;color:#fff;font-weight:900;cursor:pointer}
+  .hud-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;background:rgba(3,40,68,.88);border:2px solid #2fb9e8;border-radius:11px;padding:5px 7px;font-weight:900;font-size:var(--fs-s);white-space:nowrap}
+  .hud-chip .coin-ic{width:22px;height:22px}
+  #pause-btn{pointer-events:auto;flex:0 0 38px;width:38px;min-height:38px;border-radius:11px;font-size:var(--fs-m);background:rgba(3,40,68,.92);border:2px solid #8fd8ff;color:#fff;font-weight:900;cursor:pointer}
   #combo{position:absolute;top:108px;right:10px;font-weight:900;font-size:var(--fs-m);color:#ffd23e;text-shadow:0 2px 5px #000;white-space:nowrap}
   #controls-scrim{position:absolute;left:0;right:0;bottom:0;height:185px;background:linear-gradient(transparent,rgba(2,25,45,.5));pointer-events:none}
   #controls{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;padding:0 10px;gap:8px;pointer-events:none}
@@ -160,6 +161,8 @@
         <button id="btn-prep" class="btn btn-blue btn-small">🧰 ПОДГОТОВКА</button>
         <button id="btn-settings" class="btn btn-blue btn-small">🔧 НАСТРОЙКИ</button>
         <button id="btn-about" class="btn btn-blue btn-small">ℹ ОБ ИГРЕ</button>
+        <button id="btn-daily" class="btn btn-blue btn-small">📅 ЗАДАНИЯ</button>
+        <button id="btn-rush" class="btn btn-red btn-small">💀 ШТУРМ БОССОВ</button>
       </div>
     </div>
   </section>
@@ -235,13 +238,27 @@
     <div class="panel txt">
       <p><b>«Подводный штурм»</b> — подводная стрелялка на русском языке.</p>
       <p class="mt"><b>КАК ИГРАТЬ:</b> веди лодку пальцем или джойстиком, стреляй пушкой кнопкой «ОГОНЬ», пускай торпеду большой красной кнопкой. В настройках можно включить «Авто-огонь» — лодка будет стрелять сама, тебе останется уворачиваться и целиться.</p>
-      <p class="mt"><b>БОСС:</b> в конце уровня сражайся с боссом — следи за красной шкалой сверху. У босса несколько пушек, уворачивайся и бей в ответ.</p>
+      <p class="mt"><b>БОСС:</b> в конце уровня сражайся с боссом — следи за красной шкалой сверху. У босса несколько пушек, уворачивайся и бей в ответ. В режиме «Штурм боссов» боссы идут один за другим без передышки!</p>
+      <p class="mt"><b>КОРАБЛИ:</b> в магазине можно купить новые корабли — «Барракуда», «Акула», «Нептун» и «Кракен» — с лучшим корпусом, пушкой, торпедами и оснащением. На «Нептуне» и «Кракене» открывается второй слот дрона!</p>
+      <p class="mt"><b>ЗАДАНИЯ ДНЯ:</b> выполняй ежедневные задания за монеты и получай бонус за вход. В глубинах встречаются ледяные и вулканические биомы с особыми лодками. Стреляют только лодки!</p>
       <p class="mt"><b>МОНЕТЫ И МАГАЗИН:</b> собирай монеты с врагов и улучшай лодку в магазине: корпус, пушку, торпеды и двигатель — постепенно, от простого к максимальному. Там же покупаются дроны-помощники: стрелок, торпедист и сборщик монет — у каждого своя прокачка до 5 уровня.</p>
       <p class="mt"><b>РЕМОНТ:</b> чини корпус заранее в магазине и на экране подготовки — дешевле, или прямо в бою кнопкой «РЕМОНТ» — дороже.</p>
       <p class="mt"><b>КОМБО:</b> убивай врагов подряд без урона — монеты и очки умножаются.</p>
-      <p class="mt small center">Версия игры 1.2 • Разработчик: Арома<br>Сделано полностью на русском языке</p>
+      <p class="mt small center">Версия игры 1.3 • Разработчик: Арома<br>Сделано полностью на русском языке</p>
     </div>
     <button class="btn btn-green btn-big w100 mt" data-back="menu">ПОНЯТНО — В МЕНЮ</button>
+  </section>
+
+  <!-- ЗАДАНИЯ ДНЯ -->
+  <section id="scr-daily" class="screen">
+    <div class="hud-top">
+      <button class="btn btn-blue btn-small" data-back="menu">← НАЗАД</button>
+      <span class="chip"><span class="coin-ic">★</span><span id="daily-coins">0</span></span>
+    </div>
+    <h2 class="title">📅 ЗАДАНИЯ <span>ДНЯ</span></h2>
+    <div id="daily-list" style="width:100%"></div>
+    <p class="small center mt">Задания обновляются каждый день в полночь. Просто заходи в игру ежедневно — получишь бонус 200 монет!</p>
+    <button class="btn btn-green btn-big w100 mt" data-back="menu">НАЗАД В МЕНЮ</button>
   </section>
 
   <!-- ПОБЕДА -->
@@ -337,7 +354,7 @@
 'use strict';
 /* ================= СОХРАНЕНИЕ ================= */
 const SAVE_KEY='podvodny_shturm_v1';
-function defSave(){return{coins:0,best:0,level:1,unlocked:1,hullCur:-1,drone:{gunner:0,torp:0,collector:0},
+function defSave(){return{coins:0,best:0,level:1,unlocked:1,hullCur:-1,drone:{gunner:0,torp:0,collector:0,shield:0},ships:['trit'],ship:'trit',daily:{date:'',kills:0,coins:0,boss:0,claimed:{},bonusDate:''},
   up:{hull:0,cannon:0,torp:0,engine:0},
   set:{sound:true,music:true,vibro:false,graphics:'mid',sens:100,autofire:false},
   stats:{kills:0,bosses:0,coinsEarned:0,runs:0}};}
@@ -346,7 +363,9 @@ let S;
 try{S=Object.assign(defSave(),JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'));}catch(e){S=defSave();}
 S.up=Object.assign({hull:0,cannon:0,torp:0,engine:0},S.up);
 S.set=Object.assign({sound:true,music:true,vibro:false,graphics:'mid',sens:100,autofire:false},S.set);
-S.drone=Object.assign({gunner:0,torp:0,collector:0},S.drone);
+S.drone=Object.assign({gunner:0,torp:0,collector:0,shield:0},S.drone);
+S.ships=Array.isArray(S.ships)&&S.ships.length?S.ships:['trit'];
+S.daily=Object.assign({date:'',kills:0,coins:0,boss:0,claimed:{},bonusDate:''},S.daily);
 S.stats=Object.assign({kills:0,bosses:0,coinsEarned:0,runs:0},S.stats);
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 
@@ -359,18 +378,27 @@ const UPDEF={
   engine:{icon:'⚙',name:'ДВИГАТЕЛЬ',desc:'Скорость и манёвренность',base:80,grow:1.5,color:'#12b5a5'}
 };
 function upPrice(key){const lv=S.up[key];if(lv>=MAXLV)return null;return Math.round(UPDEF[key].base*Math.pow(UPDEF[key].grow,lv)/10)*10;}
-function hullMax(){return 100+S.up.hull*25;}
-function cannonDmg(){return 10+S.up.cannon*4;}
-function cannonRate(){return Math.max(0.34,0.62-S.up.cannon*0.028);} // сек между выстрелами
-function torpMax(){return 3+Math.floor(S.up.torp/2);}
-function torpDmg(){return 90+S.up.torp*25;}
+const SHIPDEF={
+  trit:{icon:'🟡',name:'«ТРИТОН»',desc:'Стартовая лодка • корпус обычный',price:0,hull:0,cannon:0,torp:0,torpDmg:0,speed:0,slots:1,tint:['#ffe27a','#ffb02e','#e07b00','#a34e00']},
+  barracuda:{icon:'🔵',name:'«БАРРАКУДА»',desc:'Корпус +30% • пушка +20% • скорость +10%',price:1500,hull:0.3,cannon:0.2,torp:1,torpDmg:0,speed:0.1,slots:1,tint:['#bfe9ff','#3aa0e8','#1268b8','#0a3d75']},
+  akula:{icon:'🔴',name:'«АКУЛА»',desc:'Корпус +60% • пушка +40% • торпеды +2 и мощнее • скорость +15%',price:5000,hull:0.6,cannon:0.4,torp:2,torpDmg:0.25,speed:0.15,slots:1,tint:['#ffb3ab','#e85a4f','#b81f2a','#6e0d18']},
+  neptune:{icon:'🟣',name:'«НЕПТУН»',desc:'Корпус +100% • пушка +70% • торпеды +3 • второй слот дрона',price:12000,hull:1.0,cannon:0.7,torp:3,torpDmg:0.5,speed:0.2,slots:2,tint:['#e2c6ff','#a55eea','#6d28b8','#3a1470']},
+  kraken:{icon:'🟢',name:'«КРАКЕН»',desc:'Максимум: корпус +150% • пушка +100% • торпеды +4 • второй слот дрона',price:25000,hull:1.5,cannon:1.0,torp:4,torpDmg:0.75,speed:0.25,slots:2,tint:['#cfe8d8','#3f9e6e','#176b47','#083a28']}
+};
+function curShip(){return SHIPDEF[S.ship]||SHIPDEF.trit;}
+function hullMax(){return Math.round((100+S.up.hull*25)*(1+curShip().hull));}
+function cannonDmg(){return Math.round((10+S.up.cannon*4)*(1+curShip().cannon));}
+function cannonRate(){return Math.max(0.3,(0.62-S.up.cannon*0.028)*(1-curShip().cannon*0.18));} // сек между выстрелами
+function torpMax(){return 3+Math.floor(S.up.torp/2)+curShip().torp;}
+function torpDmg(){return Math.round((90+S.up.torp*25)*(1+curShip().torpDmg));}
 function torpReload(){return Math.max(1.2,3.2-S.up.torp*0.18);}
-function shipSpeed(){return 1+(S.up.engine*0.09);}
+function shipSpeed(){return (1+(S.up.engine*0.09))*(1+curShip().speed);}
 const DRONE_MAX=5;
 const DRONEDEF={
   gunner:{icon:'🛸',name:'ДРОН-СТРЕЛОК',desc:'Летит рядом и стреляет по врагам',base:300,grow:1.7,color:'#3aa0e8'},
   torp:{icon:'🚁',name:'ДРОН-ТОРПЕДИСТ',desc:' occasionally пускает торпеды по врагам'.replace(' occasionally',''),base:500,grow:1.8,color:'#a55eea'},
-  collector:{icon:'🦀',name:'ДРОН-СБОРЩИК',desc:'Собирает монеты рядом с лодкой',base:250,grow:1.6,color:'#12b5a5'}
+  collector:{icon:'🦀',name:'ДРОН-СБОРЩИК',desc:'Собирает монеты рядом с лодкой',base:250,grow:1.6,color:'#12b5a5'},
+  shield:{icon:'🛡️',name:'ДРОН-ЩИТОВИК',desc:'Блокирует попадание щитом и перезаряжается',base:800,grow:1.9,color:'#7de8ff'}
 };
 function dronePrice(key){const lv=S.drone[key];if(lv>=DRONE_MAX)return null;return Math.round(DRONEDEF[key].base*Math.pow(DRONEDEF[key].grow,lv)/10)*10;}
 function droneGunDmg(){return 5+S.drone.gunner*2;}
@@ -389,6 +417,18 @@ function rankName(level){
   return'Матрос';
 }
 
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function ensureDaily(){
+  const t=todayStr();
+  if(S.daily.date!==t){S.daily={date:t,kills:0,coins:0,boss:0,claimed:{},bonusDate:S.daily.bonusDate||''};}
+}
+const DAILY_TASKS=[
+  {id:'kills',text:'Потопи 10 врагов',target:10,reward:150},
+  {id:'coins',text:'Заработай 300 монет',target:300,reward:200},
+  {id:'boss',text:'Победи босса',target:1,reward:400}
+];
+ensureDaily();
+
 /* ================= ЗВУК (синтез, без файлов) ================= */
 let AC=null,musicTimer=null,musicStep=0;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
@@ -399,6 +439,7 @@ function sfxBoom(big){noise(big?0.55:0.28,big?0.3:0.18);tone(big?90:140,big?0.5:
 function sfxCoin(){tone(1180,0.07,'sine',0.07);setTimeout(()=>tone(1560,0.1,'sine',0.06),55);}
 function sfxTorp(){tone(220,0.4,'sawtooth',0.07,520);noise(0.3,0.06);}
 function sfxHit(){tone(160,0.12,'square',0.09,-70);}
+function sfxBossTheme(bl){if(!S.set.sound)return;const base=[196,220,247][bl%3];[0,4,7,12].forEach((st,i)=>setTimeout(()=>tone(base*Math.pow(2,st/12),0.22,'sawtooth',0.06),i*130));}
 function sfxBuy(){tone(660,0.09,'sine',0.09);setTimeout(()=>tone(880,0.09,'sine',0.09),80);setTimeout(()=>tone(1320,0.16,'sine',0.08),160);}
 function vib(ms){if(S.set.vibro&&navigator.vibrate)navigator.vibrate(ms);}
 function musicStart(){musicStop();if(!S.set.music)return;const notes=[220,262,330,392,330,262,196,247];musicTimer=setInterval(()=>{if(!S.set.music||!AC)return;const a=AC,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=notes[musicStep%notes.length];g.gain.value=0.035;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+0.32);musicStep++;},340);}
@@ -406,7 +447,7 @@ function musicStop(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
 
 /* ================= ЭКРАНЫ ================= */
 const $=id=>document.getElementById(id);
-const screens=['menu','shop','prep','settings','about','victory','defeat'];
+const screens=['menu','shop','prep','settings','about','victory','defeat','daily'];
 function show(name){
   screens.forEach(n=>$('scr-'+n).classList.toggle('active',n===name));
   $('hud').classList.toggle('active',false);
@@ -415,17 +456,62 @@ function show(name){
   if(name==='shop')renderShop();
   if(name==='prep')renderPrep();
   if(name==='settings')renderSettings();
+  if(name==='daily')renderDaily();
   window.scrollTo(0,0);
 }
 function toast(msg,ms){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms||2200);}
-function refreshMenu(){$('menu-coins').textContent=S.coins;$('menu-best').textContent=S.best;$('menu-rank').textContent='Звание: '+rankName(S.level)+' • Уровень '+S.level;}
+function refreshMenu(){claimDailyBonus();$('menu-coins').textContent=S.coins;$('menu-best').textContent=S.best;$('menu-rank').textContent='Звание: '+rankName(S.level)+' • Уровень '+S.level+' • '+curShip().name;}
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.back)));
+
+/* ================= ЗАДАНИЯ ДНЯ ================= */
+function renderDaily(){
+  ensureDaily();
+  $('daily-coins').textContent=S.coins;
+  const list=$('daily-list');list.innerHTML='';
+  DAILY_TASKS.forEach(t=>{
+    const cur=Math.min(t.target,S.daily[t.id]||0),done=cur>=t.target,claimed=!!S.daily.claimed[t.id];
+    const pct=Math.round(cur/t.target*100);
+    const card=document.createElement('div');card.className='card';
+    const btn=document.createElement('button');btn.className='btn price-btn '+(done&&!claimed?'btn-green':'btn-blue');
+    if(claimed){btn.textContent='ГОТОВО';btn.disabled=true;}
+    else if(done){btn.innerHTML='ЗАБРАТЬ ★ '+t.reward;}
+    else{btn.textContent=cur+'/'+t.target;btn.disabled=true;}
+    btn.addEventListener('click',()=>claimDaily(t.id));
+    card.innerHTML='<div class="ic">'+(t.id==='kills'?'💥':t.id==='coins'?'★':'💀')+'</div><div class="info"><div class="name">'+t.text+'</div><div class="desc">Награда: '+t.reward+' монет • '+cur+' из '+t.target+'</div><div class="bar" style="margin-top:6px;height:12px"><i style="width:'+pct+'%"></i></div></div>';
+    card.appendChild(btn);list.appendChild(card);
+  });
+}
+function claimDaily(id){
+  ensureDaily();
+  const t=DAILY_TASKS.find(x=>x.id===id);if(!t)return;
+  if((S.daily[id]||0)<t.target||S.daily.claimed[id])return;
+  S.coins+=t.reward;S.daily.claimed[id]=true;save();sfxBuy();
+  toast('📅 Задание выполнено! +'+t.reward+' монет');renderDaily();
+}
+function claimDailyBonus(){
+  ensureDaily();
+  const t=todayStr();
+  if(S.daily.bonusDate!==t){S.daily.bonusDate=t;S.coins+=200;save();setTimeout(()=>toast('🎁 Ежедневный бонус: +200 монет!'),600);}
+}
 
 /* ================= МАГАЗИН ================= */
 function dotsHTML(lv,max){max=max||MAXLV;let s='';for(let i=0;i<max;i++)s+='<span class="'+(i<lv?'':'off')+'">●</span>';return s;}
 function renderShop(){
   $('shop-coins').textContent=S.coins;
   const list=$('shop-list');list.innerHTML='';
+  const sh=document.createElement('div');sh.className='subtitle';sh.style.margin='2px 0 10px';sh.textContent='🚢 КОРАБЛИ — новые характеристики и оснащение';list.appendChild(sh);
+  Object.keys(SHIPDEF).forEach(key=>{
+    const d=SHIPDEF[key],owned=S.ships.includes(key),sel=S.ship===key;
+    const card=document.createElement('div');card.className='card';card.style.borderColor=sel?'#ffd23e':'#2fb9e8';
+    const btn=document.createElement('button');btn.className='btn price-btn '+(sel?'btn-blue':owned?'btn-green':'btn-green');
+    if(sel){btn.textContent='ВЫБРАНО';btn.disabled=true;}
+    else if(owned){btn.textContent='ВЫБРАТЬ';}
+    else{btn.innerHTML='КУПИТЬ ★ '+d.price;btn.disabled=S.coins<d.price;}
+    btn.addEventListener('click',()=>buyShip(key));
+    card.innerHTML='<div class="ic">'+d.icon+'</div><div class="info"><div class="name">'+d.name+' <span style="color:#ffd23e" class="small">'+(sel?'• в бою':owned?'• куплен':'')+'</span></div><div class="desc">'+d.desc+'</div></div>';
+    card.appendChild(btn);list.appendChild(card);
+  });
+  const uh=document.createElement('div');uh.className='subtitle';uh.style.margin='8px 0 10px';uh.textContent='🔧 УЛУЧШЕНИЯ ЛОДКИ';list.appendChild(uh);
   Object.keys(UPDEF).forEach(key=>{
     const d=UPDEF[key],lv=S.up[key],price=upPrice(key);
     const card=document.createElement('div');card.className='card';card.style.borderColor=d.color;
@@ -456,6 +542,13 @@ function renderShop(){
     card.innerHTML='<div class="ic">'+d.icon+'</div><div class="info"><div class="name">'+d.name+' <span style="color:#ffd23e" class="small">'+(owned?'ур. '+lv:'не куплен')+'</span></div><div class="desc">'+d.desc+'</div><div class="dots">'+dotsHTML(lv,DRONE_MAX)+'</div></div>';
     card.appendChild(btn);list.appendChild(card);
   });
+}
+function buyShip(key){
+  const d=SHIPDEF[key];if(!d)return;
+  if(S.ships.includes(key)){S.ship=key;save();sfxBuy();toast('🚢 Выбран корабль '+d.name);renderShop();refreshMenu();return;}
+  if(S.coins<d.price)return;
+  S.coins-=d.price;S.ships.push(key);S.ship=key;S.hullCur=hullMax();
+  save();sfxBuy();toast('🚢 Куплен корабль '+d.name+'!');renderShop();refreshMenu();
 }
 function buyUpgrade(key){
   const price=upPrice(key);if(price===null||S.coins<price)return;
@@ -545,6 +638,8 @@ $('btn-shop').addEventListener('click',()=>show('shop'));
 $('btn-prep').addEventListener('click',()=>show('prep'));
 $('btn-settings').addEventListener('click',()=>show('settings'));
 $('btn-about').addEventListener('click',()=>show('about'));
+$('btn-daily').addEventListener('click',()=>show('daily'));
+$('btn-rush').addEventListener('click',()=>{bossRushFlag=true;ac();startBattle();});
 
 /* ================= ИГРА ================= */
 const cv=$('game'),ctx=cv.getContext('2d');
@@ -572,7 +667,7 @@ function newGame(){
     t:0,scroll:0,phase:'sail',phaseT:0, // sail -> boss -> done
     player:{x:W*0.24,y:H*0.48,vx:0,vy:0,r:26*scl(),hp:hullNow(),maxhp:mx,fireT:0,torpT:0,torps:torpMax()+bonusTorps,inv:0,tilt:0},
     bullets:[],etorps:[],enemies:[],coins:[],parts:[],texts:[],bubbles:[],fish:[],mines:[],
-    boss:null,bossActive:false,drones:[],
+    boss:null,bossActive:false,drones:[],shieldUp:S.drone.shield>0,shieldT:0,rush:false,rushLevel:0,
     spawnT:1.2,coinT:2,kills:0,earned:0,combo:0,comboT:0,
     repairsUsed:0,repairCd:0,
     perk:null,shake:0,flash:0,over:false
@@ -580,16 +675,22 @@ function newGame(){
 }
 function buildDrones(){
   const list=[];
-  if(S.drone.gunner>0)list.push({kind:'gunner',icon:DRONEDEF.gunner.icon,color:DRONEDEF.gunner.color,x:0,y:0,ph:Math.random()*6.28,fireT:1+Math.random()});
-  if(S.drone.torp>0)list.push({kind:'torp',icon:DRONEDEF.torp.icon,color:DRONEDEF.torp.color,x:0,y:0,ph:Math.random()*6.28,fireT:2.5+Math.random()*1.5});
-  if(S.drone.collector>0)list.push({kind:'collector',icon:DRONEDEF.collector.icon,color:DRONEDEF.collector.color,x:0,y:0,ph:Math.random()*6.28,fireT:0});
+  const mk=(kind,ft)=>({kind:kind,icon:DRONEDEF[kind].icon,color:DRONEDEF[kind].color,x:0,y:0,ph:Math.random()*6.28,fireT:ft});
+  if(S.drone.gunner>0)list.push(mk('gunner',1+Math.random()));
+  if(S.drone.torp>0)list.push(mk('torp',2.5+Math.random()*1.5));
+  if(S.drone.collector>0)list.push(mk('collector',0));
+  if(S.drone.shield>0)list.push(mk('shield',0));
+  if(curShip().slots>=2&&list.length>0){const src=list[0];const extra=mk(src.kind,src.fireT+0.6);extra.ph=src.ph+3.1;list.push(extra);}
   list.forEach((d,i)=>{d.slot=i;d.n=list.length;});
   return list;
 }
+let bossRushFlag=false,lastRush=false;
 function startBattle(){
   ac();resize();applyGraphics();
   S.stats.runs++;save();
   G=newGame();G.drones=buildDrones();paused=false;
+  if(bossRushFlag){G.rush=true;G.rushLevel=1;G.level=1;bossRushFlag=false;}
+  lastRush=!!G.rush;
   screens.forEach(n=>$('scr-'+n).classList.remove('active'));
   $('hud').classList.add('active');
   $('boss-wrap').style.display='none';
@@ -599,7 +700,7 @@ function startBattle(){
   running=true;lastTs=performance.now();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   musicStart();
-  toast('Уровень '+G.level+'! Потопи врагов и приготовься к боссу!',2600);
+  toast(G.rush?'💀 ШТУРМ БОССОВ! Боссы идут подряд — держись!':'Уровень '+G.level+'! Потопи врагов и приготовься к боссу!',2600);
 }
 function mkBubble(any){return{x:Math.random()*W,y:any?Math.random()*H:H+10,r:2+Math.random()*5,s:18+Math.random()*30};}
 function mkFish(any){return{x:any?Math.random()*W:W+30,y:H*0.15+Math.random()*H*0.65,s:26+Math.random()*36,ph:Math.random()*6.28};}
@@ -611,7 +712,7 @@ function spawnBoss(){
   $('boss-name').textContent=G.boss.name;
   $('boss-wrap').style.display='block';
   updateBossBar();
-  toast('💀 БОСС: '+G.boss.name+'!',2600);sfxBoom(true);vib(120);
+  toast('💀 БОСС: '+G.boss.name+'!',2600);sfxBoom(true);sfxBossTheme(G.level);vib(120);
 }
 function updateBossBar(){if(G&&G.boss)$('boss-bar').firstElementChild.style.width=Math.max(0,G.boss.hp/G.boss.maxhp*100)+'%';}
 function updateHUD(){
@@ -645,7 +746,7 @@ function burst(x,y,n,color,spd){
 function addCoins(n,x,y){
   const mult=G.combo>=10?3:G.combo>=5?2:1;
   const total=n*mult;
-  G.earned+=total;S.coins+=total;S.stats.coinsEarned+=total;
+  G.earned+=total;S.coins+=total;S.stats.coinsEarned+=total;ensureDaily();S.daily.coins+=total;
   if(x!==undefined)addText(x,y,'+'+total+' ★','#ffd23e');
   sfxCoin();
 }
@@ -653,11 +754,13 @@ function spawnEnemy(){
   const lvl=G.level, sc=scl();
   const roll=Math.random();
   let type='sub';
-  if(lvl<=1){ type = roll<0.3?'sub':roll<0.55?'jelly':roll<0.75?'octo':'mine'; }
-  else if(lvl===2){ type = roll<0.28?'sub':roll<0.48?'jelly':roll<0.68?'octo':roll<0.88?'mine':'bigsub'; }
-  else{ type = roll<0.24?'mine':roll<0.44?'jelly':roll<0.62?'octo':roll<0.85?'sub':'bigsub'; }
+  const biome=(lvl-1)%3; // 0 обычный, 1 ледяной, 2 вулканический
+  if(lvl<=1){ type = roll<0.4?'sub':roll<0.7?'jelly':'mine'; }
+  else if(biome===1){ type = roll<0.35?'icesub':roll<0.55?'sub':roll<0.75?'jelly':roll<0.9?'mine':'bigsub'; }
+  else if(biome===2){ type = roll<0.35?'lavasub':roll<0.55?'sub':roll<0.75?'jelly':roll<0.9?'mine':'bigsub'; }
+  else{ type = roll<0.3?'mine':roll<0.55?'jelly':roll<0.82?'sub':'bigsub'; }
   const bonus=Math.max(0,lvl-2)*6;
-  const hpBase={mine:18,jelly:24+bonus,octo:34+bonus,sub:30+bonus,bigsub:75+lvl*8}[type];
+  const hpBase={mine:18,jelly:24+bonus,sub:30+bonus,icesub:36+bonus,lavasub:44+bonus,bigsub:75+lvl*8}[type];
   const r = 26*sc; // все противники одного размера
   G.enemies.push({type:type,x:W+70,y:160+Math.random()*Math.max(90,(H-400)),hp:hpBase,maxhp:hpBase,
     r:r,fireT:(lvl<=2?3:1.8)+Math.random()*1.5,ph:Math.random()*6.28,hitFlash:0,
@@ -684,6 +787,7 @@ function fireTorpedo(){
 function damagePlayer(dmg){
   const p=G.player;
   if(p.inv>0||G.over)return;
+  if(G.shieldUp){G.shieldUp=false;G.shieldT=Math.max(4,10-S.drone.shield*1.2);addText(p.x,p.y-40,'ЩИТ ДРОНА!','#7de8ff');burst(p.x,p.y,12,'#7de8ff',170);tone(900,0.16,'sine',0.09,300);p.inv=0.8;updateHUD();return;}
   if(G.perk&&G.perk.id==='shield'&&Math.random()<0.35){addText(p.x,p.y-40,'ЩИТ!','#8fd8ff');p.inv=0.6;return;}
   p.hp-=dmg;p.inv=0.45;G.shake=Math.max(G.shake,7);G.flash=0.35;
   G.combo=0;G.comboT=0;
@@ -693,12 +797,12 @@ function damagePlayer(dmg){
   if(p.hp<=0){p.hp=0;endBattle(false);}
 }
 function killEnemy(e){
-  G.kills++;S.stats.kills++;
+  G.kills++;S.stats.kills++;ensureDaily();S.daily.kills++;
   G.combo++;G.comboT=3;
   burst(e.x,e.y,e.type==='mine'?22:16,'#ff9a2e',200);
   burst(e.x,e.y,8,'#ffffff',120);
   sfxBoom(e.type==='bigsub');
-  const reward=e.type==='mine'?15:e.type==='jelly'?20:e.type==='octo'?40:e.type==='bigsub'?60:35;
+  const reward=e.type==='mine'?15:e.type==='jelly'?20:e.type==='icesub'?45:e.type==='lavasub'?55:e.type==='bigsub'?60:35;
   addCoins(reward,e.x,e.y-24);
   if(Math.random()<0.25)G.coins.push({x:e.x,y:e.y,r:11,vy:20,ph:Math.random()*6.28});
   if(G.combo>0&&G.combo%10===0){addText(G.player.x+10,G.player.y-56,'КОМБО ×'+G.combo+'!','#ffd23e');}
@@ -712,6 +816,7 @@ function update(dt){
   if(p.fireT>0)p.fireT-=dt;
   if(p.torpT>0)p.torpT-=dt;
   if(G.repairCd>0)G.repairCd-=dt;
+  if(S.drone.shield>0){if(G.shieldT>0)G.shieldT-=dt;if(G.shieldT<=0)G.shieldUp=true;}
   if(G.comboT>0){G.comboT-=dt;if(G.comboT<=0)G.combo=0;}
 
   // движение игрока (клавиатура + джойстик + касание)
@@ -793,37 +898,21 @@ function update(dt){
     const e=G.enemies[i];
     e.ph+=dt*2;
     if(e.type==='jelly'){e.x-=dt*58;e.y+=Math.sin(e.ph*1.6)*36*dt;}
-    else if(e.type==='octo'){
-      // осьминог активно преследует игрока: догоняет по вертикали и ускоряется сближаясь
-      const dyP=p.y-e.y, dxP=e.x-p.x;
-      const chase=dxP<340?150:95;
-      e.vy+= (Math.sign(dyP)*Math.min(Math.abs(dyP)*1.4,chase) - e.vy)*Math.min(1,dt*2.2);
-      e.y+=e.vy*dt+Math.sin(e.ph*2.2)*14*dt;
-      e.x-=dt*(dxP<340?105:70);
-    }
+    else if(e.type==='icesub'||e.type==='lavasub'){e.x-=dt*(62+G.level*2);e.y+=Math.sin(e.ph*1.4)*38*dt;}
     else if(e.type==='mine'){e.x-=dt*70;e.y+=Math.sin(e.ph*0.7)*14*dt;}
     else{e.x-=dt*(55+G.level*2);e.y+=Math.sin(e.ph)*30*dt;}
     if(e.hitFlash>0)e.hitFlash-=dt;
-    if(e.type!=='mine'&&e.type!=='octo'){
+    if(['sub','bigsub','icesub','lavasub'].includes(e.type)){
       e.fireT-=dt;
       if(e.fireT<=0&&e.x<W-10&&e.x>p.x+80){
-        e.fireT=e.type==='bigsub'?(G.level<=2?3.2:2.1)+Math.random():(G.level<=2?3.8:2.7)+Math.random()*1.4;
+        e.fireT=(e.type==='bigsub'||e.type==='lavasub')?(G.level<=2?3.0:2.0)+Math.random():(G.level<=2?3.8:2.7)+Math.random()*1.4;
         const dx=p.x-e.x,dy=p.y-e.y,L=Math.hypot(dx,dy)||1,sp=Math.min(235,165+G.level*7);
         G.etorps.push({x:e.x-e.r,y:e.y,vx:dx/L*sp,vy:dy/L*sp,dmg:e.type==='bigsub'?16+Math.min(10,G.level):8+Math.min(10,G.level)});
       }
     }
-    if(e.type==='octo'){
-      e.fireT-=dt;
-      if(e.fireT<=0&&e.x<W-10&&e.x>p.x+60&&e.x<p.x+330){
-        e.fireT=2.6+Math.random()*1.2;
-        const dx=p.x-e.x,dy=p.y-e.y,L=Math.hypot(dx,dy)||1,sp=175;
-        G.etorps.push({x:e.x-e.r,y:e.y+6,vx:dx/L*sp,vy:dy/L*sp,dmg:9+Math.min(8,G.level),ink:true});
-        addText(e.x-16,e.y-34,'ЧЕРНИЛА!','#c07aff');
-      }
-    }
     if(e.x<-60){G.enemies.splice(i,1);continue;}
     if(Math.hypot(e.x-p.x,e.y-p.y)<e.r+p.r-6){
-      damagePlayer(e.type==='mine'?18:e.type==='octo'?15:e.type==='bigsub'?16+Math.min(8,G.level):12+Math.min(8,G.level));
+      damagePlayer(e.type==='mine'?18:e.type==='bigsub'?16+Math.min(8,G.level):12+Math.min(8,G.level));
       burst(e.x,e.y,16,'#ff9a2e',200);sfxBoom(false);
       if(e.type!=='mine'){e.hp-=999;killEnemy(e);}
       G.enemies.splice(i,1);
@@ -917,9 +1006,22 @@ function bossDefeated(){
   sfxBoom(true);vib(200);G.shake=14;G.flash=0.6;
   G.enemies.forEach(e=>burst(e.x,e.y,12,'#ff9a2e',180));
   G.enemies.length=0;G.etorps.length=0;
-  const reward=500+G.level*60;
+  ensureDaily();S.daily.boss=1;
+  const reward=G.rush?300+G.level*50:500+G.level*60;
   addCoins(reward,bo.x,bo.y-90);
   S.stats.bosses++;save();
+  if(G.rush){
+    setTimeout(()=>{
+      if(!G||G.over)return;
+      G.rushLevel++;G.level=G.rushLevel;
+      G.boss=null;G.bossActive=false;G.phase='sail';G.t=999;G.spawnT=0.5;
+      G.player.hp=Math.min(G.player.maxhp,G.player.hp+G.player.maxhp*0.25);
+      $('boss-wrap').style.display='none';
+      updateHUD();
+      toast('💀 Следующий босс: '+bossNameFor(G.level)+'! Корпус +25%',2600);
+    },1800);
+    return;
+  }
   setTimeout(()=>{if(!G||G.over)return;endBattle(true,reward);},1400);
 }
 const PERKS=[
@@ -960,7 +1062,7 @@ function endBattle(win,reward){
 }
 $('victory-next').addEventListener('click',()=>offerPerk(()=>startBattle()));
 $('victory-shop').addEventListener('click',()=>{offerPerk(()=>show('shop'));});
-$('defeat-retry').addEventListener('click',()=>startBattle());
+$('defeat-retry').addEventListener('click',()=>{bossRushFlag=lastRush;startBattle();});
 $('defeat-shop').addEventListener('click',()=>show('shop'));
 $('defeat-menu').addEventListener('click',()=>show('menu'));
 function offerPerk(cb){
@@ -1092,8 +1194,11 @@ $('pause-menu').addEventListener('click',()=>{
 /* ================= ОТРИСОВКА ================= */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function drawBackground(){
+  const biome=G?((G.level-1)%3):0;
   const g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'#46b8e8');g.addColorStop(0.32,'#1783bd');g.addColorStop(0.7,'#0a5c92');g.addColorStop(1,'#053a5e');
+  if(biome===1){g.addColorStop(0,'#bfe9ff');g.addColorStop(0.32,'#6fc3e8');g.addColorStop(0.7,'#2b7fb8');g.addColorStop(1,'#0a4a75');}
+  else if(biome===2){g.addColorStop(0,'#9a6ab8');g.addColorStop(0.32,'#6e2a7a');g.addColorStop(0.7,'#3d1452');g.addColorStop(1,'#1c0828');}
+  else{g.addColorStop(0,'#46b8e8');g.addColorStop(0.32,'#1783bd');g.addColorStop(0.7,'#0a5c92');g.addColorStop(1,'#053a5e');}
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   // мягкое свечение поверхности
   const sg=ctx.createLinearGradient(0,0,0,H*0.22);
@@ -1103,6 +1208,23 @@ function drawBackground(){
   ctx.save();ctx.globalAlpha=0.055;ctx.fillStyle='#dff7ff';
   for(let i=0;i<4;i++){const x=((i*230+G.scroll*8)%(W+300))-150;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,0);ctx.lineTo(x+170,H*0.75);ctx.lineTo(x+70,H*0.75);ctx.closePath();ctx.fill();}
   ctx.restore();
+  // айсберги в ледяном биоме
+  if(biome===1){
+    ctx.fillStyle='rgba(235,250,255,.9)';
+    for(let i=0;i<3;i++){
+      const bx=(((i*260-G.scroll*0.5)%(W+320))+(W+320))%(W+320)-160;
+      ctx.beginPath();ctx.moveTo(bx-70,0);ctx.lineTo(bx-18,34+(i%2)*14);ctx.lineTo(bx+30,18+(i%2)*10);ctx.lineTo(bx+76,0);ctx.closePath();ctx.fill();
+    }
+  }
+  if(biome===2){
+    ctx.fillStyle='rgba(255,140,60,.16)';
+    for(let i=0;i<3;i++){
+      const bx=(((i*230-G.scroll*0.6)%(W+300))+(W+300))%(W+300)-150;
+      const lg=ctx.createRadialGradient(bx,H-40,4,bx,H-40,90);
+      lg.addColorStop(0,'rgba(255,160,70,.5)');lg.addColorStop(1,'rgba(255,140,60,0)');
+      ctx.fillStyle=lg;ctx.beginPath();ctx.arc(bx,H-40,90,0,6.29);ctx.fill();
+    }
+  }
   // дальний силуэт затонувшего корабля
   ctx.save();ctx.globalAlpha=0.28;ctx.fillStyle='#07365a';
   const shx=W*0.62-((G.scroll*0.22)%(W+420))+180;
@@ -1169,6 +1291,7 @@ function drawBackground(){
 function drawSub(x,y,r,opts){
   opts=opts||{};
   const boss=!!opts.boss;
+  const tint=opts.tint||['#ffe27a','#ffb02e','#e07b00','#a34e00'];
   ctx.save();ctx.translate(x,y);if(opts.flip)ctx.scale(-1,1);ctx.rotate(opts.tilt||0);
   if(opts.flash){ctx.shadowColor='#fff';ctx.shadowBlur=18;}
   // мягкая тень под лодкой
@@ -1180,13 +1303,13 @@ function drawSub(x,y,r,opts){
   for(let i=0;i<3;i++){const a=wa+i*2.09;ctx.beginPath();ctx.moveTo(-r*1.18,0);ctx.lineTo(-r*1.18+Math.cos(a)*r*0.4,Math.sin(a)*r*0.4);ctx.stroke();}
   ctx.fillStyle=boss?'#1c2636':'#5b3a0d';ctx.beginPath();ctx.arc(-r*1.18,0,r*0.13,0,6.29);ctx.fill();
   // хвост
-  ctx.fillStyle=boss?'#46536a':'#e89400';
+  ctx.fillStyle=boss?'#46536a':tint[2];
   ctx.beginPath();ctx.moveTo(-r*1.28,-r*0.08);ctx.lineTo(-r*1.82,-r*0.62);ctx.lineTo(-r*1.58,0);ctx.lineTo(-r*1.82,r*0.62);ctx.lineTo(-r*1.28,r*0.08);ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.6;ctx.stroke();
   // корпус — объёмный градиент
   const body=ctx.createLinearGradient(0,-r*0.85,0,r*0.85);
   if(boss){body.addColorStop(0,'#aebdd2');body.addColorStop(0.35,'#66788f');body.addColorStop(0.75,'#3c4a61');body.addColorStop(1,'#202b3d');}
-  else{body.addColorStop(0,'#ffe27a');body.addColorStop(0.35,'#ffb02e');body.addColorStop(0.75,'#e07b00');body.addColorStop(1,'#a34e00');}
+  else{tint.forEach((c,i)=>body.addColorStop(i/3,c));}
   ctx.fillStyle=body;
   ctx.beginPath();ctx.ellipse(0,0,r*1.48,r*0.84,0,0,6.29);ctx.fill();
   ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.stroke();
@@ -1201,7 +1324,7 @@ function drawSub(x,y,r,opts){
   [-0.62,0.05,0.68].forEach(k=>{ctx.beginPath();ctx.ellipse(k*r*1.48*0.62,0,r*0.2,r*0.8,0,0,6.29);ctx.stroke();});
   // рубка
   const tg=ctx.createLinearGradient(0,-r*1.25,0,-r*0.55);
-  if(boss){tg.addColorStop(0,'#8fa1b8');tg.addColorStop(1,'#3c4a61');}else{tg.addColorStop(0,'#ffd23e');tg.addColorStop(1,'#d97c00');}
+  if(boss){tg.addColorStop(0,'#8fa1b8');tg.addColorStop(1,'#3c4a61');}else{tg.addColorStop(0,tint[0]);tg.addColorStop(1,tint[2]);}
   ctx.fillStyle=tg;rr(-r*0.18,-r*1.28,r*0.9,r*0.66,r*0.22);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.stroke();
   // окна рубки
   ctx.fillStyle='#bfeaff';rr(r*0.38,-r*1.12,r*0.42,r*0.3,4);ctx.fill();
@@ -1275,50 +1398,6 @@ function drawEnemy(e){
     for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(i*e.r*0.35,e.r*0.08);ctx.quadraticCurveTo(i*e.r*0.35+Math.sin(e.ph*2+i)*6,e.r*0.7,i*e.r*0.35,e.r*1.18);ctx.stroke();}
     ctx.fillStyle='#2b0f56';ctx.beginPath();ctx.arc(-7,-e.r*0.35,3.6,0,6.29);ctx.arc(7,-e.r*0.35,3.6,0,6.29);ctx.fill();
     ctx.strokeStyle='rgba(43,15,86,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-e.r*0.12,7,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
-  }else if(e.type==='octo'){
-    const rr2=e.r;
-    // щупальца: волнами тянутся влево и вниз, постоянно шевелятся
-    ctx.strokeStyle='#a83a8c';ctx.lineWidth=rr2*0.16;ctx.lineCap='round';
-    for(let k=0;k<5;k++){
-      const bx=-rr2*0.55+k*rr2*0.28;
-      const sway=Math.sin(e.ph*3+k*1.3)*rr2*0.34;
-      const len=rr2*(0.85+0.18*Math.sin(e.ph*2.4+k*1.7));
-      ctx.beginPath();ctx.moveTo(bx,rr2*0.42);
-      ctx.quadraticCurveTo(bx-rr2*0.35+sway*0.4,rr2*0.75,bx-rr2*0.55+sway,rr2*0.42+len);
-      ctx.stroke();
-      ctx.fillStyle='#e86ab8';ctx.beginPath();ctx.arc(bx-rr2*0.55+sway,rr2*0.42+len,rr2*0.1,0,6.29);ctx.fill();
-    }
-    // голова-купол
-    const og=ctx.createLinearGradient(0,-rr2,0,rr2*0.6);
-    og.addColorStop(0,'#e86ab8');og.addColorStop(0.55,'#c94f9e');og.addColorStop(1,'#8f2a72');
-    ctx.fillStyle=og;
-    ctx.beginPath();ctx.moveTo(-rr2*0.78,rr2*0.5);
-    ctx.quadraticCurveTo(-rr2*0.82,-rr2*0.55,0,-rr2*0.92);
-    ctx.quadraticCurveTo(rr2*0.82,-rr2*0.55,rr2*0.78,rr2*0.5);
-    ctx.quadraticCurveTo(0,rr2*0.78,-rr2*0.78,rr2*0.5);
-    ctx.closePath();ctx.fill();
-    ctx.strokeStyle='rgba(60,0,40,.35)';ctx.lineWidth=2;ctx.stroke();
-    // пятна и блик
-    ctx.fillStyle='rgba(255,255,255,.18)';
-    ctx.beginPath();ctx.arc(-rr2*0.3,-rr2*0.35,rr2*0.16,0,6.29);ctx.arc(rr2*0.32,-rr2*0.15,rr2*0.11,0,6.29);ctx.fill();
-    ctx.save();ctx.globalAlpha=0.4;ctx.fillStyle='#fff';
-    ctx.beginPath();ctx.ellipse(-rr2*0.22,-rr2*0.55,rr2*0.3,rr2*0.13,-0.5,0,6.29);ctx.fill();ctx.restore();
-    // глаза смотрят на игрока (влево)
-    const lookY=Math.max(-2,Math.min(2,(G&&G.player)?(G.player.y-e.y)*0.02:0));
-    ctx.fillStyle='#fff';
-    ctx.beginPath();ctx.ellipse(-rr2*0.34,-rr2*0.08,rr2*0.17,rr2*0.21,0,0,6.29);
-    ctx.ellipse(-rr2*0.02,-rr2*0.12,rr2*0.15,rr2*0.19,0,0,6.29);ctx.fill();
-    ctx.fillStyle='#2b0f2e';
-    ctx.beginPath();ctx.arc(-rr2*0.42,-rr2*0.08+lookY,rr2*0.09,0,6.29);
-    ctx.arc(-rr2*0.1,-rr2*0.12+lookY,rr2*0.08,0,6.29);ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.9)';
-    ctx.beginPath();ctx.arc(-rr2*0.45,-rr2*0.12+lookY,rr2*0.03,0,6.29);ctx.fill();
-    // рот и щупальца-«руки» спереди
-    ctx.strokeStyle='#5e1046';ctx.lineWidth=2.4;
-    ctx.beginPath();ctx.arc(-rr2*0.3,rr2*0.18,rr2*0.14,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
-    ctx.strokeStyle='#a83a8c';ctx.lineWidth=rr2*0.14;ctx.lineCap='round';
-    const grab=Math.sin(e.ph*3.4)*rr2*0.2;
-    ctx.beginPath();ctx.moveTo(-rr2*0.62,rr2*0.3);ctx.quadraticCurveTo(-rr2*1.05,rr2*0.35+grab,-rr2*1.2,rr2*0.15+grab);ctx.stroke();
   }else{
     const sc=e.r/27;
     ctx.scale(-sc,sc);
@@ -1328,7 +1407,9 @@ function drawEnemy(e){
     ctx.fillStyle='#46536a';
     ctx.beginPath();ctx.moveTo(-40,-3);ctx.lineTo(-60,-19);ctx.lineTo(-52,0);ctx.lineTo(-60,19);ctx.lineTo(-40,3);ctx.closePath();ctx.fill();
     const bg2=ctx.createLinearGradient(0,-24,0,24);
-    bg2.addColorStop(0,'#b8cadd');bg2.addColorStop(0.4,'#6d839e');bg2.addColorStop(1,'#31445c');
+    if(e.type==='icesub'){bg2.addColorStop(0,'#e8f7ff');bg2.addColorStop(0.4,'#7fc4e8');bg2.addColorStop(1,'#2b6ea8');}
+    else if(e.type==='lavasub'){bg2.addColorStop(0,'#ffc49a');bg2.addColorStop(0.4,'#e85a2e');bg2.addColorStop(1,'#7a1e10');}
+    else{bg2.addColorStop(0,'#b8cadd');bg2.addColorStop(0.4,'#6d839e');bg2.addColorStop(1,'#31445c');}
     ctx.fillStyle=bg2;ctx.beginPath();ctx.ellipse(0,0,46,24,0,0,6.29);ctx.fill();
     ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.6;ctx.stroke();
     ctx.save();ctx.globalAlpha=0.35;ctx.fillStyle='#fff';
@@ -1424,10 +1505,11 @@ function draw(){
   });
   // игрок
   const blink=p.inv>0&&Math.floor(G.t*14)%2===0;
-  if(!blink)drawSub(p.x,p.y,p.r,{tilt:p.tilt,flash:p.inv>0});
+  if(!blink)drawSub(p.x,p.y,p.r,{tilt:p.tilt,flash:p.inv>0,tint:curShip().tint});
   if(p.hp<p.maxhp*0.35&&Math.random()<0.3)G.parts.push({x:p.x-10,y:p.y-14,vx:-30-Math.random()*40,vy:-20-Math.random()*30,t:0.5,color:'rgba(70,70,70,.8)',r:4+Math.random()*3});
   // щит
   if(G.perk&&G.perk.id==='shield'){ctx.strokeStyle='rgba(120,220,255,.5)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r+16+Math.sin(G.t*3)*3,0,6.29);ctx.stroke();}
+  if(G.shieldUp){ctx.strokeStyle='rgba(125,232,255,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r+22+Math.sin(G.t*4)*3,0,6.29);ctx.stroke();ctx.fillStyle='#7de8ff';ctx.font='900 13px Arial';ctx.textAlign='center';ctx.fillText('🛡',p.x,p.y-p.r-26);}
   // частицы
   G.parts.forEach(q=>{
     if(q.ring){ctx.globalAlpha=Math.max(0,q.t*2);ctx.strokeStyle=q.color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(q.x,q.y,q.r+(0.45-q.t)*230,0,6.29);ctx.stroke();return;}
@@ -1454,7 +1536,7 @@ newGame=function(){
 const _origAddCoins=addCoins;
 addCoins=function(n,x,y){_origAddCoins(G&&G.greed?n*2:n,x,y);};
 
-window.__PS={start:()=>startBattle(),state:()=>({phase:G?G.phase:null,level:S.level,coins:S.coins,hp:G?Math.round(G.player.hp):null,boss:G&&G.boss?{hp:Math.round(G.boss.hp),max:G.boss.maxhp}:null,enemies:G?G.enemies.length:0,drones:G?G.drones.map(d=>d.kind):[],autofire:S.set.autofire,enemyTypes:G?G.enemies.map(e=>e.type):[]})};
+window.__PS={start:()=>startBattle(),state:()=>({phase:G?G.phase:null,level:S.level,coins:S.coins,hp:G?Math.round(G.player.hp):null,boss:G&&G.boss?{hp:Math.round(G.boss.hp),max:G.boss.maxhp}:null,enemies:G?G.enemies.length:0,drones:G?G.drones.map(d=>d.kind):[],autofire:S.set.autofire,enemyTypes:G?G.enemies.map(e=>e.type):[],ship:S.ship,shieldUp:G?G.shieldUp:null,rush:G?G.rush:null})};
 /* ================= СТАРТ ================= */
 resize();applyGraphics();renderSettings();refreshMenu();applyAutoFire();save();
 setTimeout(resize,60);
