@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PodvodnyShturm" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#04263f</item>
+        <item name="android:statusBarColor">#063a5e</item>
+        <item name="android:navigationBarColor">#063a5e</item>
+    </style>
+</resources>
