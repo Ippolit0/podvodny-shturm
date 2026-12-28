@@ -242,9 +242,9 @@
       <p class="mt"><b>КОРАБЛИ:</b> в магазине можно купить новые корабли — «Барракуда», «Акула», «Нептун» и «Кракен» — с лучшим корпусом, пушкой, торпедами и оснащением. На «Нептуне» и «Кракене» открывается второй слот дрона!</p>
       <p class="mt"><b>ЗАДАНИЯ ДНЯ:</b> выполняй ежедневные задания за монеты и получай бонус за вход. В глубинах встречаются ледяные и вулканические биомы с особыми лодками. Стреляют только лодки!</p>
       <p class="mt"><b>МОНЕТЫ И МАГАЗИН:</b> собирай монеты с врагов и улучшай лодку в магазине: корпус, пушку, торпеды и двигатель — постепенно, от простого к максимальному. Там же покупаются дроны-помощники: стрелок, торпедист и сборщик монет — у каждого своя прокачка до 5 уровня.</p>
-      <p class="mt"><b>РЕМОНТ:</b> чини корпус заранее в магазине и на экране подготовки — дешевле, или прямо в бою кнопкой «РЕМОНТ» — дороже.</p>
+      <p class="mt"><b>ОРУЖИЕ:</b> в магазине 6 пушек — двойная, тройная, «веер», спаренная и снайперская, каждая качается до 5 уровня. Торпеды бывают самонаводящиеся, разделяющиеся на 3 боеголовки, кассетные и ядерные. Уровни стали длиннее — больше врагов и монет!<br><b>РЕМОНТ:</b> чини корпус заранее в магазине и на экране подготовки — дешевле, или прямо в бою кнопкой «РЕМОНТ» — дороже.</p>
       <p class="mt"><b>КОМБО:</b> убивай врагов подряд без урона — монеты и очки умножаются.</p>
-      <p class="mt small center">Версия игры 1.3 • Разработчик: Арома<br>Сделано полностью на русском языке</p>
+      <p class="mt small center">Версия игры 1.4 • Разработчик: Арома<br>Сделано полностью на русском языке</p>
     </div>
     <button class="btn btn-green btn-big w100 mt" data-back="menu">ПОНЯТНО — В МЕНЮ</button>
   </section>
@@ -354,7 +354,7 @@
 'use strict';
 /* ================= СОХРАНЕНИЕ ================= */
 const SAVE_KEY='podvodny_shturm_v1';
-function defSave(){return{coins:0,best:0,level:1,unlocked:1,hullCur:-1,drone:{gunner:0,torp:0,collector:0,shield:0},ships:['trit'],ship:'trit',daily:{date:'',kills:0,coins:0,boss:0,claimed:{},bonusDate:''},
+function defSave(){return{coins:0,best:0,level:1,unlocked:1,hullCur:-1,drone:{gunner:0,torp:0,collector:0,shield:0},ships:['trit'],ship:'trit',wpn:{cannonLv:0,cannon:'single',torpLv:0,torp:'heavy'},daily:{date:'',kills:0,coins:0,boss:0,claimed:{},bonusDate:''},
   up:{hull:0,cannon:0,torp:0,engine:0},
   set:{sound:true,music:true,vibro:false,graphics:'mid',sens:100,autofire:false},
   stats:{kills:0,bosses:0,coinsEarned:0,runs:0}};}
@@ -366,6 +366,7 @@ S.set=Object.assign({sound:true,music:true,vibro:false,graphics:'mid',sens:100,a
 S.drone=Object.assign({gunner:0,torp:0,collector:0,shield:0},S.drone);
 S.ships=Array.isArray(S.ships)&&S.ships.length?S.ships:['trit'];
 S.daily=Object.assign({date:'',kills:0,coins:0,boss:0,claimed:{},bonusDate:''},S.daily);
+S.wpn=Object.assign({cannonLv:0,cannon:'single',torpLv:0,torp:'heavy'},S.wpn);
 S.stats=Object.assign({kills:0,bosses:0,coinsEarned:0,runs:0},S.stats);
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 
@@ -403,6 +404,30 @@ const DRONEDEF={
 function dronePrice(key){const lv=S.drone[key];if(lv>=DRONE_MAX)return null;return Math.round(DRONEDEF[key].base*Math.pow(DRONEDEF[key].grow,lv)/10)*10;}
 function droneGunDmg(){return 5+S.drone.gunner*2;}
 function droneGunRate(){return Math.max(0.5,1.1-S.drone.gunner*0.09);}
+const WPN_MAX=5;
+const CANNONDEF={
+  single:{icon:'🎯',name:'ОДИНАРНАЯ ПУШКА',desc:'Надёжный одиночный огонь',price:0,mult:1,rate:1},
+  double:{icon:'✌',name:'ДВОЙНАЯ ПУШКА',desc:'Стреляет двумя снарядами сразу',price:1200,mult:0.85,rate:1},
+  triple:{icon:'🔱',name:'ТРОЙНАЯ ПУШКА',desc:'Три ствола — три снаряда веером по вертикали',price:3500,mult:0.8,rate:1.05},
+  fan:{icon:'🌪',name:'ПУШКА «ВЕЕР»',desc:'Пять снарядов веером накрывает всё впереди',price:7000,mult:0.55,rate:1.15},
+  twin:{icon:'⚡',name:'СПАРЕННАЯ ПУШКА',desc:'Очень скорострельная — шквал огня',price:10000,mult:0.7,rate:0.55},
+  sniper:{icon:'🔭',name:'СНАЙПЕРСКАЯ ПУШКА',desc:'Редкие, но сокрушительные выстрелы',price:8000,mult:3.2,rate:2.1}
+};
+const TORPDEF={
+  heavy:{icon:'🚀',name:'ТЯЖЁЛАЯ ТОРПЕДА',desc:'Классическая мощная торпеда',price:0,mult:1},
+  homing:{icon:'🎯',name:'САМОНАВОДЯЩАЯСЯ',desc:'Сама преследует ближайшего врага',price:2500,mult:0.85},
+  split:{icon:'💢',name:'РАЗДЕЛЯЮЩАЯСЯ',desc:'В полёте делится на 3 боеголовки',price:6000,mult:0.7},
+  cluster:{icon:'🎆',name:'КАССЕТНАЯ',desc:'Взрывается и накрывает всех рядом уроном',price:9000,mult:1.1},
+  nuke:{icon:'☢',name:'ЯДЕРНАЯ',desc:'Огромный взрыв по площади',price:15000,mult:2.2}
+};
+function wpnPrice(def,lv){if(lv>=WPN_MAX)return null;return Math.round(def.price*Math.pow(1.75,lv)/10)*10;}
+function cannonDef(){return CANNONDEF[S.wpn.cannon]||CANNONDEF.single;}
+function torpDef(){return TORPDEF[S.wpn.torp]||TORPDEF.heavy;}
+function cannonDmgEff(){return cannonDmg()*cannonDef().mult*(1+S.wpn.cannonLv*0.12);}
+function cannonRateEff(){return cannonRate()*cannonDef().rate;}
+function torpDmgEff(){return torpDmg()*torpDef().mult*(1+S.wpn.torpLv*0.15);}
+function wpnOwned(key){return key==='single'||key==='heavy'||!!S.wpn['own_'+key];}
+function wpnMarkOwned(key){S.wpn['own_'+key]=true;}
 function repairPriceShop(){const miss=hullMax()-hullNow();return miss<=0?0:Math.max(50,Math.round(miss*0.8/10)*10);}
 function repairPriceBattle(){return repairPriceShop()+100;}
 function hullNow(){if(S.hullCur<0||S.hullCur>hullMax())return hullMax();return S.hullCur;}
@@ -531,6 +556,33 @@ function renderShop(){
   rbtn.addEventListener('click',buyRepairShop);
   rc.innerHTML='<div class="ic">🔧</div><div class="info"><div class="name">РЕМОНТ КОРПУСА</div><div class="desc">Восстановить здоровье • '+pct+'%</div><div class="bar" style="margin-top:6px;height:14px"><i style="width:'+pct+'%"></i></div></div>';
   rc.appendChild(rbtn);list.appendChild(rc);
+  const wh=document.createElement('div');wh.className='subtitle';wh.style.margin='8px 0 10px';wh.textContent='🔫 ОРУЖИЕ — пушки и торпеды';list.appendChild(wh);
+  Object.keys(CANNONDEF).forEach(key=>{
+    const d=CANNONDEF[key],owned=wpnOwned(key),sel=S.wpn.cannon===key;
+    const price=owned?wpnPrice(d,S.wpn.cannonLv):d.price;
+    const card=document.createElement('div');card.className='card';card.style.borderColor=sel?'#ffd23e':'#ffb02e';
+    const btn=document.createElement('button');btn.className='btn price-btn btn-green';
+    if(sel&&price===null){btn.textContent='МАКС.';btn.disabled=true;}
+    else if(sel){btn.innerHTML='КАЧАТЬ ★ '+price;btn.disabled=S.coins<price;}
+    else if(owned){btn.textContent='ВЫБРАТЬ';}
+    else{btn.innerHTML='КУПИТЬ ★ '+d.price;btn.disabled=S.coins<d.price;}
+    btn.addEventListener('click',()=>buyCannon(key));
+    card.innerHTML='<div class="ic">'+d.icon+'</div><div class="info"><div class="name">'+d.name+' <span style="color:#ffd23e" class="small">'+(sel?'• выбрана, ур. '+S.wpn.cannonLv:owned?'• куплена':'')+'</span></div><div class="desc">'+d.desc+'</div>'+(sel?'<div class="dots">'+dotsHTML(S.wpn.cannonLv,WPN_MAX)+'</div>':'')+'</div>';
+    card.appendChild(btn);list.appendChild(card);
+  });
+  Object.keys(TORPDEF).forEach(key=>{
+    const d=TORPDEF[key],owned=wpnOwned(key),sel=S.wpn.torp===key;
+    const price=owned?wpnPrice(d,S.wpn.torpLv):d.price;
+    const card=document.createElement('div');card.className='card';card.style.borderColor=sel?'#ffd23e':'#a55eea';
+    const btn=document.createElement('button');btn.className='btn price-btn btn-green';
+    if(sel&&price===null){btn.textContent='МАКС.';btn.disabled=true;}
+    else if(sel){btn.innerHTML='КАЧАТЬ ★ '+price;btn.disabled=S.coins<price;}
+    else if(owned){btn.textContent='ВЫБРАТЬ';}
+    else{btn.innerHTML='КУПИТЬ ★ '+d.price;btn.disabled=S.coins<d.price;}
+    btn.addEventListener('click',()=>buyTorpWpn(key));
+    card.innerHTML='<div class="ic">'+d.icon+'</div><div class="info"><div class="name">'+d.name+' <span style="color:#ffd23e" class="small">'+(sel?'• выбрана, ур. '+S.wpn.torpLv:owned?'• куплена':'')+'</span></div><div class="desc">'+d.desc+'</div>'+(sel?'<div class="dots">'+dotsHTML(S.wpn.torpLv,WPN_MAX)+'</div>':'')+'</div>';
+    card.appendChild(btn);list.appendChild(card);
+  });
   const dh=document.createElement('div');dh.className='subtitle';dh.style.margin='8px 0 10px';dh.textContent='🤖 ДРОНЫ-ПОМОЩНИКИ';list.appendChild(dh);
   Object.keys(DRONEDEF).forEach(key=>{
     const d=DRONEDEF[key],lv=S.drone[key],price=dronePrice(key),owned=lv>0;
@@ -542,6 +594,22 @@ function renderShop(){
     card.innerHTML='<div class="ic">'+d.icon+'</div><div class="info"><div class="name">'+d.name+' <span style="color:#ffd23e" class="small">'+(owned?'ур. '+lv:'не куплен')+'</span></div><div class="desc">'+d.desc+'</div><div class="dots">'+dotsHTML(lv,DRONE_MAX)+'</div></div>';
     card.appendChild(btn);list.appendChild(card);
   });
+}
+function buyCannon(key){
+  const d=CANNONDEF[key];if(!d)return;
+  if(wpnOwned(key)){
+    if(S.wpn.cannon===key){const pr=wpnPrice(d,S.wpn.cannonLv);if(pr===null||S.coins<pr)return;S.coins-=pr;S.wpn.cannonLv++;}
+    else{S.wpn.cannon=key;S.wpn.cannonLv=0;}
+  }else{if(S.coins<d.price)return;S.coins-=d.price;wpnMarkOwned(key);S.wpn.cannon=key;S.wpn.cannonLv=0;}
+  save();sfxBuy();toast('🔫 '+d.name+(S.wpn.cannon===key?' — уровень '+S.wpn.cannonLv:''));renderShop();refreshMenu();
+}
+function buyTorpWpn(key){
+  const d=TORPDEF[key];if(!d)return;
+  if(wpnOwned(key)){
+    if(S.wpn.torp===key){const pr=wpnPrice(d,S.wpn.torpLv);if(pr===null||S.coins<pr)return;S.coins-=pr;S.wpn.torpLv++;}
+    else{S.wpn.torp=key;S.wpn.torpLv=0;}
+  }else{if(S.coins<d.price)return;S.coins-=d.price;wpnMarkOwned(key);S.wpn.torp=key;S.wpn.torpLv=0;}
+  save();sfxBuy();toast('🚀 '+d.name+(S.wpn.torp===key?' — уровень '+S.wpn.torpLv:''));renderShop();refreshMenu();
 }
 function buyShip(key){
   const d=SHIPDEF[key];if(!d)return;
@@ -700,7 +768,7 @@ function startBattle(){
   running=true;lastTs=performance.now();
   cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   musicStart();
-  toast(G.rush?'💀 ШТУРМ БОССОВ! Боссы идут подряд — держись!':'Уровень '+G.level+'! Потопи врагов и приготовься к боссу!',2600);
+  toast(G.rush?'💀 ШТУРМ БОССОВ! Боссы идут подряд — держись!':'Уровень '+G.level+'! Долгий путь — приготовься к боссу!',2600);
 }
 function mkBubble(any){return{x:Math.random()*W,y:any?Math.random()*H:H+10,r:2+Math.random()*5,s:18+Math.random()*30};}
 function mkFish(any){return{x:any?Math.random()*W:W+30,y:H*0.15+Math.random()*H*0.65,s:26+Math.random()*36,ph:Math.random()*6.28};}
@@ -768,12 +836,19 @@ function spawnEnemy(){
 }
 function fireBullet(){
   const p=G.player;
-  const n=G.perk&&G.perk.id==='double'?2:1;
-  for(let i=0;i<n;i++){
-    const dy=n===2?(i===0?-12:12):0;
-    G.bullets.push({x:p.x+34,y:p.y+dy,vx:560,vy:0,r:5,dmg:cannonDmg()});
+  const dmg=cannonDmgEff();
+  const mk=(dy,vy,ang)=>{const a=ang||0;G.bullets.push({x:p.x+34,y:p.y+dy,vx:Math.cos(a)*560,vy:Math.sin(a)*560+(vy||0),r:S.wpn.cannon==='sniper'?7:5,dmg:dmg,sniper:S.wpn.cannon==='sniper'});};
+  const perkDouble=G.perk&&G.perk.id==='double';
+  switch(S.wpn.cannon){
+    case 'double': mk(-12,0);mk(12,0);break;
+    case 'triple': mk(-16,0);mk(0,0);mk(16,0);break;
+    case 'fan': [-0.16,-0.08,0,0.08,0.16].forEach(a=>mk(0,0,a));break;
+    case 'twin': mk(-7,0);mk(7,0);break;
+    case 'sniper': mk(0,0);break;
+    default: if(perkDouble){mk(-12,0);mk(12,0);}else mk(0,0);
   }
-  burst(p.x+38,p.y,3,'#ffb02e',90);
+  burst(p.x+38,p.y,S.wpn.cannon==='sniper'?7:3,S.wpn.cannon==='sniper'?'#ff5040':'#ffb02e',90);
+  G.muzzle=0.07;
   sfxShoot();
 }
 function fireTorpedo(){
@@ -781,7 +856,14 @@ function fireTorpedo(){
   if(p.torps<=0){toast('🚀 Торпеды закончились! Купи в подготовке к бою.');tone(180,0.15,'square',0.08);return;}
   if(p.torpT>0)return;
   p.torps--;p.torpT=torpReload()*(G.perk&&G.perk.id==='fasttorp'?0.6:1);
-  G.bullets.push({x:p.x+30,y:p.y+8,vx:340,vy:0,r:9,dmg:torpDmg(),torp:true});
+  const dmg=torpDmgEff();
+  const base={x:p.x+30,y:p.y+8,dmg:dmg,torp:true,torpKind:S.wpn.torp,age:0,r:9};
+  if(S.wpn.torp==='homing'){Object.assign(base,{vx:300,vy:0,spd:340,homing:true});}
+  else if(S.wpn.torp==='split'){Object.assign(base,{vx:330,vy:0,splitAt:0.55,splitDone:false});}
+  else if(S.wpn.torp==='cluster'){Object.assign(base,{vx:330,vy:0,cluster:true,clusterAt:1.15});}
+  else if(S.wpn.torp==='nuke'){Object.assign(base,{vx:320,vy:0,r:12,nuke:true});}
+  else{Object.assign(base,{vx:340,vy:0});}
+  G.bullets.push(base);
   sfxTorp();updateHUD();
 }
 function damagePlayer(dmg){
@@ -805,7 +887,30 @@ function killEnemy(e){
   const reward=e.type==='mine'?15:e.type==='jelly'?20:e.type==='icesub'?45:e.type==='lavasub'?55:e.type==='bigsub'?60:35;
   addCoins(reward,e.x,e.y-24);
   if(Math.random()<0.25)G.coins.push({x:e.x,y:e.y,r:11,vy:20,ph:Math.random()*6.28});
+  if(G.combo===5)addText(G.player.x,G.player.y-60,'ОТЛИЧНО! 🔥','#ffd23e');
+  if(G.combo===10)addText(G.player.x,G.player.y-60,'НЕОСТАНОВИМЫЙ! 💥','#ff9a2e');
+  if(G.combo===20)addText(G.player.x,G.player.y-60,'ЛЕГЕНДА МОРЕЙ! 👑','#ffd23e');
   if(G.combo>0&&G.combo%10===0){addText(G.player.x+10,G.player.y-56,'КОМБО ×'+G.combo+'!','#ffd23e');}
+}
+function torpExplode(b,air){
+  const isNuke=b.nuke||b.torpKind==='nuke';
+  const isCluster=b.cluster||b.torpKind==='cluster';
+  if(!isNuke&&!isCluster&&!air)return;
+  const R=isNuke?150:105;
+  burst(b.x,b.y,isNuke?34:22,'#ff8a2e',isNuke?300:240);
+  burst(b.x,b.y,14,'#ffffff',180);
+  G.shake=Math.max(G.shake,isNuke?10:6);
+  for(let j=G.enemies.length-1;j>=0;j--){
+    const e=G.enemies[j];
+    if(Math.hypot(e.x-b.x,e.y-b.y)<R+e.r){
+      e.hp-=b.dmg*0.7;e.hitFlash=0.15;
+      if(e.hp<=0){killEnemy(e);G.enemies.splice(j,1);}
+    }
+  }
+  if(G.boss&&G.bossActive&&Math.hypot(G.boss.x-b.x,G.boss.y-b.y)<R+G.boss.r){
+    G.boss.hp-=b.dmg*0.7;updateBossBar();
+    if(G.boss.hp<=0)bossDefeated();
+  }
 }
 function update(dt){
   const p=G.player;
@@ -834,7 +939,8 @@ function update(dt){
   p.y=Math.max(125,Math.min(H-180,p.y));
   p.tilt=p.vy*0.00045;
 
-  if(isFiring()&&p.fireT<=0){fireBullet();p.fireT=cannonRate();}
+  if(isFiring()&&p.fireT<=0){fireBullet();p.fireT=cannonRateEff();}
+  if(G.muzzle>0)G.muzzle-=dt;
 
   if(Math.random()<0.55)G.parts.push({x:p.x-40*scl(),y:p.y+(Math.random()-0.5)*12,vx:-70-Math.random()*45,vy:(Math.random()-0.5)*26,t:0.55,color:'rgba(220,245,255,.9)',r:1.8+Math.random()*2.2});
   // фазы уровня
@@ -848,7 +954,8 @@ function update(dt){
     }
     G.coinT-=dt;
     if(G.coinT<=0){G.coinT=2.5+Math.random()*2;const cy=165+Math.random()*Math.max(80,(H-430));for(let i=0;i<4;i++)G.coins.push({x:W+30+i*34,y:cy+Math.sin(i)*8,r:11,vy:14,ph:i});}
-    if(G.t>16+G.level*1.2){spawnBoss();}
+    const sailLen=30+G.level*4;
+    if(G.t>sailLen){spawnBoss();}
   }else if(G.phase==='boss'){
     G.spawnT-=dt;
     if(G.spawnT<=0&&G.enemies.length<2){spawnEnemy();G.spawnT=4.5;}
@@ -856,8 +963,29 @@ function update(dt){
 
   // пули игрока
   for(let i=G.bullets.length-1;i>=0;i--){
-    const b=G.bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;
-    if(b.torp&&Math.random()<0.6)G.parts.push({x:b.x-12,y:b.y,vx:-30,vy:(Math.random()-0.5)*30,t:0.4,color:'rgba(255,255,255,.85)',r:3});
+    const b=G.bullets[i];b.age=(b.age||0)+dt;
+    if(b.homing){
+      let best=null,bd=1e9;
+      G.enemies.forEach(e=>{const dd=Math.hypot(e.x-b.x,e.y-b.y);if(dd<bd){bd=dd;best=e;}});
+      let tx=null,ty=null;
+      if(best){tx=best.x;ty=best.y;}
+      else if(G.boss&&G.bossActive){tx=G.boss.x;ty=G.boss.y;}
+      if(tx!==null){const dx=tx-b.x,dy=ty-b.y,L=Math.hypot(dx,dy)||1,sp=b.spd||340;
+        b.vx+=(dx/L*sp-b.vx)*Math.min(1,dt*4.5);b.vy+=(dy/L*sp-b.vy)*Math.min(1,dt*4.5);
+        const cl=Math.hypot(b.vx,b.vy)||1;b.vx=b.vx/cl*sp;b.vy=b.vy/cl*sp;}
+      if(Math.random()<0.7)G.parts.push({x:b.x,y:b.y,vx:-20,vy:(Math.random()-0.5)*24,t:0.35,color:'rgba(125,232,255,.9)',r:2.4});
+    }
+    if(b.splitAt&&!b.splitDone&&b.age>=b.splitAt){
+      b.splitDone=true;
+      [-0.35,0,0.35].forEach(a=>{const sp=Math.hypot(b.vx,b.vy)||330;
+        G.bullets.push({x:b.x,y:b.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:7,dmg:b.dmg*0.6,torp:true,age:0,child:true});});
+      burst(b.x,b.y,10,'#c07aff',150);addText(b.x,b.y-16,'РАЗДЕЛЕНИЕ!','#c07aff');
+      G.bullets.splice(i,1);continue;
+    }
+    b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(!b.torp&&Math.random()<0.35)G.parts.push({x:b.x,y:b.y,vx:-40,vy:(Math.random()-0.5)*20,t:0.25,color:b.sniper?'rgba(255,120,90,.9)':'rgba(255,210,62,.8)',r:2});
+    if(b.torp&&Math.random()<0.6)
+    if(b.torp&&Math.random()<0.6)G.parts.push({x:b.x-Math.sign(b.vx||1)*12,y:b.y,vx:-30,vy:(Math.random()-0.5)*30,t:0.4,color:b.homing?'rgba(125,232,255,.9)':'rgba(255,255,255,.85)',r:3});
     let dead=b.x>W+30;
     if(!dead){
       for(let j=G.enemies.length-1;j>=0;j--){
@@ -865,7 +993,8 @@ function update(dt){
         if(d<e.r+b.r){
           e.hp-=b.dmg;e.hitFlash=0.12;dead=true;
           burst(b.x,b.y,b.torp?16:5,b.torp?'#ff8a2e':'#ffd23e',b.torp?220:130);
-          if(b.torp)sfxBoom(false);
+          if(b.torp){sfxBoom(false);torpExplode(b);}
+          if(b.sniper){burst(b.x,b.y,8,'#ff5040',200);}
           if(e.hp<=0){killEnemy(e);G.enemies.splice(j,1);}
           break;
         }
@@ -876,20 +1005,24 @@ function update(dt){
       if(d<bo.r+b.r){
         bo.hp-=b.dmg;bo.hitFlash=0.12;dead=true;
         burst(b.x,b.y,b.torp?18:5,b.torp?'#ff8a2e':'#ffd23e',b.torp?240:130);
-        if(b.torp)sfxBoom(false);
+        if(b.torp){sfxBoom(false);torpExplode(b);}
         updateBossBar();
         if(bo.hp<=0){bossDefeated();}
       }
     }
+    if(!dead&&b.cluster&&b.age>=b.clusterAt){torpExplode(b,true);dead=true;}
     if(dead)G.bullets.splice(i,1);
   }
 
   // торпеды босса и врагов
   for(let i=G.etorps.length-1;i>=0;i--){
-    const t=G.etorps[i];t.x+=t.vx*dt;t.y+=t.vy*dt;
+    const t=G.etorps[i];
+    if(t.delay>0){t.delay-=dt;continue;}
+    t.x+=t.vx*dt;t.y+=t.vy*dt;
     if(Math.random()<0.5)G.parts.push({x:t.x+14,y:t.y,vx:20,vy:(Math.random()-0.5)*24,t:0.35,color:'rgba(255,255,255,.8)',r:2.5});
     let dead=t.x<-40||t.y<-30||t.y>H+30;
     if(!dead&&Math.hypot(t.x-p.x,t.y-p.y)<p.r+10){damagePlayer(t.dmg);dead=true;burst(t.x,t.y,12,'#ff8a2e',200);}
+    if(!dead&&!t.dodged&&Math.hypot(t.x-p.x,t.y-p.y)<p.r+42&&t.x<p.x-30){t.dodged=true;G.earned+=5;S.coins+=5;ensureDaily();S.daily.coins+=5;addText(p.x,p.y-44,'УКЛОНЕНИЕ +5 ★','#8fd8ff');}
     if(dead)G.etorps.splice(i,1);
   }
 
@@ -902,12 +1035,14 @@ function update(dt){
     else if(e.type==='mine'){e.x-=dt*70;e.y+=Math.sin(e.ph*0.7)*14*dt;}
     else{e.x-=dt*(55+G.level*2);e.y+=Math.sin(e.ph)*30*dt;}
     if(e.hitFlash>0)e.hitFlash-=dt;
+    if(e.aimT>0)e.aimT-=dt;
     if(['sub','bigsub','icesub','lavasub'].includes(e.type)){
       e.fireT-=dt;
       if(e.fireT<=0&&e.x<W-10&&e.x>p.x+80){
         e.fireT=(e.type==='bigsub'||e.type==='lavasub')?(G.level<=2?3.0:2.0)+Math.random():(G.level<=2?3.8:2.7)+Math.random()*1.4;
         const dx=p.x-e.x,dy=p.y-e.y,L=Math.hypot(dx,dy)||1,sp=Math.min(235,165+G.level*7);
-        G.etorps.push({x:e.x-e.r,y:e.y,vx:dx/L*sp,vy:dy/L*sp,dmg:e.type==='bigsub'?16+Math.min(10,G.level):8+Math.min(10,G.level)});
+        e.aimT=0.45;e.aimX=p.x;e.aimY=p.y;
+        G.etorps.push({x:e.x-e.r,y:e.y,vx:dx/L*sp,vy:dy/L*sp,dmg:e.type==='bigsub'?16+Math.min(10,G.level):8+Math.min(10,G.level),delay:0.45});
       }
     }
     if(e.x<-60){G.enemies.splice(i,1);continue;}
@@ -1428,6 +1563,15 @@ function drawEnemy(e){
     }
   }
   ctx.restore();
+  if(e.aimT>0){
+    ctx.save();ctx.globalAlpha=Math.min(0.8,e.aimT*1.6);
+    ctx.strokeStyle='#ff5040';ctx.lineWidth=2;ctx.setLineDash([5,5]);
+    ctx.beginPath();ctx.moveTo(e.x-e.r,e.y);ctx.lineTo(e.aimX,e.aimY);ctx.stroke();
+    ctx.setLineDash([]);ctx.strokeStyle='#ff5040';
+    ctx.beginPath();ctx.arc(e.aimX,e.aimY,12,0,6.29);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(e.aimX-7,e.aimY);ctx.lineTo(e.aimX+7,e.aimY);ctx.moveTo(e.aimX,e.aimY-7);ctx.lineTo(e.aimX,e.aimY+7);ctx.stroke();
+    ctx.restore();
+  }
   if(e.maxhp>40){
     const w=e.type==='bigsub'?76:56;
     ctx.fillStyle='rgba(0,0,0,.55)';rr(e.x-w/2,e.y-e.r-17,w,7,4);ctx.fill();
@@ -1467,12 +1611,21 @@ function draw(){
     ctx.restore();
   });
   // снаряды игрока
+  if(G.muzzle>0){ctx.save();ctx.translate(p.x+44,p.y);ctx.fillStyle='rgba(255,200,80,.95)';ctx.shadowColor='#ffb02e';ctx.shadowBlur=16;
+    ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(18,0);ctx.lineTo(0,7);ctx.lineTo(5,0);ctx.closePath();ctx.fill();ctx.restore();}
   G.bullets.forEach(b=>{
     ctx.save();ctx.translate(b.x,b.y);
     if(b.torp){
-      ctx.fillStyle='#f5c542';rr(-16,-6,30,12,6);ctx.fill();
+      const ang=Math.atan2(b.vy,b.vx);
+      ctx.rotate(ang);
+      const col=b.homing?'#7de8ff':b.nuke?'#ff5040':b.cluster?'#c07aff':b.child?'#e8b8ff':'#f5c542';
+      ctx.fillStyle=col;rr(-16,-6,30,12,6);ctx.fill();
       ctx.fillStyle='#ff5a3c';ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(4,-6);ctx.lineTo(4,6);ctx.closePath();ctx.fill();
       ctx.fillStyle='rgba(255,180,80,.9)';ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(-26,-4);ctx.lineTo(-26,4);ctx.closePath();ctx.fill();
+      if(b.homing){ctx.fillStyle='#0d2f4a';ctx.beginPath();ctx.arc(8,0,3.4,0,6.29);ctx.fill();}
+      if(b.nuke){ctx.fillStyle='#ffe27a';ctx.font='900 13px Arial';ctx.textAlign='center';ctx.fillText('☢',0,4);}
+      if(b.cluster){ctx.fillStyle='#3a1470';ctx.beginPath();ctx.arc(-4,0,3,0,6.29);ctx.arc(3,0,3,0,6.29);ctx.fill();}
+      ctx.rotate(-ang);
     }else if(b.drone){
       ctx.save();ctx.rotate(Math.atan2(b.vy,b.vx));
       ctx.fillStyle='#7de8ff';ctx.shadowColor='#3aa0e8';ctx.shadowBlur=7;
@@ -1536,7 +1689,7 @@ newGame=function(){
 const _origAddCoins=addCoins;
 addCoins=function(n,x,y){_origAddCoins(G&&G.greed?n*2:n,x,y);};
 
-window.__PS={start:()=>startBattle(),state:()=>({phase:G?G.phase:null,level:S.level,coins:S.coins,hp:G?Math.round(G.player.hp):null,boss:G&&G.boss?{hp:Math.round(G.boss.hp),max:G.boss.maxhp}:null,enemies:G?G.enemies.length:0,drones:G?G.drones.map(d=>d.kind):[],autofire:S.set.autofire,enemyTypes:G?G.enemies.map(e=>e.type):[],ship:S.ship,shieldUp:G?G.shieldUp:null,rush:G?G.rush:null})};
+window.__PS={start:()=>startBattle(),state:()=>({phase:G?G.phase:null,level:S.level,coins:S.coins,hp:G?Math.round(G.player.hp):null,boss:G&&G.boss?{hp:Math.round(G.boss.hp),max:G.boss.maxhp}:null,enemies:G?G.enemies.length:0,drones:G?G.drones.map(d=>d.kind):[],autofire:S.set.autofire,enemyTypes:G?G.enemies.map(e=>e.type):[],ship:S.ship,shieldUp:G?G.shieldUp:null,rush:G?G.rush:null,wpn:{cannon:S.wpn.cannon,cannonLv:S.wpn.cannonLv,torp:S.wpn.torp,torpLv:S.wpn.torpLv},sailLen:G?(30+G.level*4):null})};
 /* ================= СТАРТ ================= */
 resize();applyGraphics();renderSettings();refreshMenu();applyAutoFire();save();
 setTimeout(resize,60);
