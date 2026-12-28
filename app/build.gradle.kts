@@ -15,7 +15,7 @@ android {
     }
 
     signingConfigs {
-        create("debug") {
+        create("local") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
@@ -25,10 +25,10 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("local")
         }
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("local")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -43,6 +43,3 @@ android {
     }
 }
 
-dependencies {
-    implementation("androidx.appcompat:appcompat:1.7.0")
-}
